@@ -17,6 +17,7 @@ jobs:
   quick_fuzz1:
     name: quickfuzz1
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,6 +42,7 @@ jobs:
         run: |
           cd build
           make QUICK_CLI11_APP_FUZZ
+
 
       - name: Test_file
         run: |
