@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [LOW] Use shallow clone in "quick_fuzz1" job
+# Estimated savings: ~0 min/run
+#
 name: Fuzz
 on:
   workflow_dispatch:
@@ -20,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Configure
         run: |
